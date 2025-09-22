@@ -12,7 +12,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto p-6">
         <div className="mb-6">
-          <h1 className="text-3xl font-bold">Firefox Telemetry Traces</h1>
+          <h1 className="text-3xl font-bold">Firefox Telemetry Traces 2</h1>
           <p className="text-muted-foreground">Select a trace to view detailed span information and debugging data</p>
         </div>
 
