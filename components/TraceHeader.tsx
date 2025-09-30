@@ -1,22 +1,36 @@
-"use client"
+"use client";
 
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip"
-import { ArrowLeft, AlertTriangle, Activity, Calendar } from "lucide-react"
-import Link from "next/link"
-import Image from "next/image"
-import { processPingMetadata, getChannelColor, getOSIcon, getFirefoxLogo } from "@/lib/ping-metadata"
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  TooltipProvider,
+} from "@/components/ui/tooltip";
+import { ArrowLeft, AlertTriangle, Activity, Calendar } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  processPingMetadata,
+  getChannelColor,
+  getOSIcon,
+  getFirefoxLogo,
+} from "@/lib/ping-metadata";
 
 interface FirefoxTraceHeaderProps {
-  traceId: string
-  errorCount: number
-  spanCount: number
+  traceId: string;
+  errorCount: number;
+  spanCount: number;
 }
 
-export function FirefoxTraceHeader({ traceId, errorCount, spanCount }: FirefoxTraceHeaderProps) {
-  const pingData = processPingMetadata(traceId)
-  const FirefoxLogo = getFirefoxLogo(pingData.channel)
+export default function TraceHeader({
+  traceId,
+  errorCount,
+  spanCount,
+}: FirefoxTraceHeaderProps) {
+  const pingData = processPingMetadata(traceId);
+  const FirefoxLogo = getFirefoxLogo(pingData.channel);
 
   return (
     <div className="fixed top-0 left-0 right-0 z-10 bg-background border-b">
@@ -40,11 +54,19 @@ export function FirefoxTraceHeader({ traceId, errorCount, spanCount }: FirefoxTr
                 {FirefoxLogo ? (
                   <FirefoxLogo />
                 ) : (
-                  <Image src="/placeholder.svg" alt="Firefox Logo" width={32} height={32} className="w-8 h-8" />
+                  <Image
+                    src="/placeholder.svg"
+                    alt="Firefox Logo"
+                    width={32}
+                    height={32}
+                    className="w-8 h-8"
+                  />
                 )}
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-foreground">Firefox Telemetry</h1>
+                <h1 className="text-lg font-semibold text-foreground">
+                  Firefox Telemetry
+                </h1>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <span>
                     {pingData.appName} {pingData.version}
@@ -61,15 +83,22 @@ export function FirefoxTraceHeader({ traceId, errorCount, spanCount }: FirefoxTr
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Badge variant="outline" className="bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                  <Badge
+                    variant="outline"
+                    className="bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+                  >
                     dom::localstorage
                   </Badge>
                 </TooltipTrigger>
                 <TooltipContent>
                   <div className="text-xs">
-                    <div className="font-medium">Primary Instrumentation Scope</div>
+                    <div className="font-medium">
+                      Primary Instrumentation Scope
+                    </div>
                     <div>Firefox DOM LocalStorage operations</div>
-                    <div className="text-muted-foreground mt-1">Tracking quota management and storage operations</div>
+                    <div className="text-muted-foreground mt-1">
+                      Tracking quota management and storage operations
+                    </div>
                   </div>
                 </TooltipContent>
               </Tooltip>
@@ -82,14 +111,18 @@ export function FirefoxTraceHeader({ traceId, errorCount, spanCount }: FirefoxTr
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Badge className={getChannelColor(pingData.channel)}>{pingData.channel.toUpperCase()}</Badge>
+                  <Badge className={getChannelColor(pingData.channel)}>
+                    {pingData.channel.toUpperCase()}
+                  </Badge>
                 </TooltipTrigger>
                 <TooltipContent>
                   <div className="text-xs">
                     <div className="font-medium">Release Channel</div>
                     <div>Channel: {pingData.channel}</div>
                     <div>Architecture: {pingData.architecture}</div>
-                    <div className="text-muted-foreground mt-1">Build: {pingData.buildId}</div>
+                    <div className="text-muted-foreground mt-1">
+                      Build: {pingData.buildId}
+                    </div>
                   </div>
                 </TooltipContent>
               </Tooltip>
@@ -135,7 +168,9 @@ export function FirefoxTraceHeader({ traceId, errorCount, spanCount }: FirefoxTr
                     <div className="font-medium">Error Summary</div>
                     <div>{errorCount} spans with errors</div>
                     {errorCount > 0 && (
-                      <div className="text-red-400 mt-1">Most common: NS_ERROR_FILE_NO_DEVICE_SPACE</div>
+                      <div className="text-red-400 mt-1">
+                        Most common: NS_ERROR_FILE_NO_DEVICE_SPACE
+                      </div>
                     )}
                   </div>
                 </TooltipContent>
@@ -151,5 +186,5 @@ export function FirefoxTraceHeader({ traceId, errorCount, spanCount }: FirefoxTr
         </div>
       </div>
     </div>
-  )
+  );
 }
